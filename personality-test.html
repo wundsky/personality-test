@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>人格障碍类型测试</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        :root {
+            --primary-color: #4a6fa5;
+            --secondary-color: #6d9dc5;
+            --accent-color: #ff7e5f;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --border-radius: 12px;
+            --box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            background-color: #f0f4f8;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: var(--border-radius);
+            margin-bottom: 30px;
+            box-shadow: var(--box-shadow);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .disclaimer {
+            background-color: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 8px;
+            font-size: 0.95rem;
+        }
+        
+        .test-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .test-container {
+            flex: 2;
+            min-width: 300px;
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--box-shadow);
+        }
+        
+        .sidebar {
+            flex: 1;
+            min-width: 250px;
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--box-shadow);
+        }
+        
+        .progress-container {
+            margin-bottom: 30px;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background-color: #e9ecef;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        
+        .progress {
+            height: 100%;
+            background-color: var(--accent-color);
+            width: 0%;
+            transition: var(--transition);
+        }
+        
+        .question-counter {
+            text-align: right;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        .question {
+            margin-bottom: 30px;
+        }
+        
+        .question-text {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--dark-color);
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .option:hover {
+            border-color: var(--secondary-color);
+            background-color: #f8f9fa;
+        }
+        
+        .option.selected {
+            border-color: var(--primary-color);
+            background-color: rgba(74, 111, 165, 0.05);
+        }
+        
+        .option input {
+            margin-right: 15px;
+            transform: scale(1.3);
+        }
+        
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #3a5985;
+        }
+        
+        .btn-secondary {
+            background-color: #6c757d;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+        
+        .btn-accent {
+            background-color: var(--accent-color);
+            color: white;
+        }
+        
+        .btn-accent:hover {
+            background-color: #e56b4d;
+        }
+        
+        .btn:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+        
+        .disorder-card {
+            margin-bottom: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid;
+            background-color: #f8f9fa;
+        }
+        
+        .borderline { border-left-color: #ff6b6b; }
+        .narcissistic { border-left-color: #4ecdc4; }
+        .antisocial { border-left-color: #ffd166; }
+        .avoidant { border-left-color: #06d6a0; }
+        .obsessive { border-left-color: #118ab2; }
+        
+        .disorder-card h3 {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .disorder-card h3 i {
+            margin-right: 10px;
+        }
+        
+        .results-container {
+            display: none;
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--box-shadow);
+            margin-top: 30px;
+        }
+        
+        .results-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .result-meter {
+            height: 20px;
+            width: 60%;
+            background-color: #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .result-fill {
+            height: 100%;
+            border-radius: 10px;
+            width: 0%;
+            transition: width 1.5s ease;
+        }
+        
+        .result-description {
+            margin-top: 40px;
+        }
+        
+        .result-box {
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .result-box h4 {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .result-box h4 i {
+            margin-right: 10px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: #6c757d;
+            font-size: 0.9rem;
+            border-top: 1px solid #dee2e6;
+            margin-top: 40px;
+        }
+        
+        @media (max-width: 768px) {
+            .test-section {
+                flex-direction: column;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .tagline {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-brain"></i> 人格障碍类型测试</h1>
+            <p class="tagline">本测试基于人格心理学理论，旨在帮助您了解自己可能的人格倾向。测试结果仅供参考，不能作为临床诊断依据。</p>
+        </header>
+        
+        <div class="disclaimer">
+            <p><strong>重要提示：</strong> 本测试仅为自我评估工具，不能替代专业心理评估。如果您认为自己可能有人格障碍相关问题，请寻求合格心理健康专家的帮助。</p>
+        </div>
+        
+        <div class="test-section">
+            <div class="test-container">
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress" id="progressBar"></div>
+                    </div>
+                    <div class="question-counter" id="questionCounter">问题 1/20</div>
+                </div>
+                
+                <div id="questionContainer">
+                    <!-- 问题将通过JavaScript动态加载 -->
+                </div>
+                
+                <div class="nav-buttons">
+                    <button id="prevBtn" class="btn-secondary" disabled><i class="fas fa-arrow-left"></i> 上一题</button>
+                    <button id="nextBtn" class="btn-primary">下一题 <i class="fas fa-arrow-right"></i></button>
+                </div>
+                
+                <div class="nav-buttons" style="justify-content: center; margin-top: 10px;">
+                    <button id="submitBtn" class="btn-accent" style="display: none;"><i class="fas fa-chart-bar"></i> 查看测试结果</button>
+                </div>
+            </div>
+            
+            <div class="sidebar">
+                <h2><i class="fas fa-clipboard-list"></i> 测试的五种类型</h2>
+                <p style="margin-bottom: 20px;">本测试评估以下五种人格障碍倾向：</p>
+                
+                <div class="disorder-card borderline">
+                    <h3><i class="fas fa-fire"></i> 边缘型</h3>
+                    <p>情绪不稳定，自我形象混乱，人际关系紧张，害怕被抛弃。</p>
+                </div>
+                
+                <div class="disorder-card narcissistic">
+                    <h3><i class="fas fa-crown"></i> 自恋型</h3>
+                    <p>夸大自我重要性，需要过度赞美，缺乏共情能力。</p>
+                </div>
+                
+                <div class="disorder-card antisocial">
+                    <h3><i class="fas fa-user-times"></i> 反社会型</h3>
+                    <p>忽视他人权利，缺乏悔恨，冲动和攻击性行为。</p>
+                </div>
+                
+                <div class="disorder-card avoidant">
+                    <h3><i class="fas fa-user-shield"></i> 回避型</h3>
+                    <p>社交抑制，感觉不足，对负面评价过度敏感。</p>
+                </div>
+                
+                <div class="disorder-card obsessive">
+                    <h3><i class="fas fa-tasks"></i> 强迫型</h3>
+                    <p>过度关注秩序、完美主义和控制，缺乏灵活性。</p>
+                </div>
+                
+                <div style="margin-top: 30px; padding: 15px; background-color: #e7f3ff; border-radius: 10px;">
+                    <h4><i class="fas fa-lightbulb"></i> 测试说明</h4>
+                    <p style="font-size: 0.9rem; margin-top: 10px;">本测试包含20个问题，每个问题有5个选项，从"非常不符合"到"非常符合"。请根据您的真实感受选择最符合的答案。</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="results-container" id="resultsContainer">
+            <div class="results-header">
+                <h2><i class="fas fa-chart-pie"></i> 您的测试结果</h2>
+                <p>以下是根据您的回答得出的五种人格障碍倾向得分</p>
+            </div>
+            
+            <div id="resultsList">
+                <!-- 结果将通过JavaScript动态生成 -->
+            </div>
+            
+            <div id="resultDescription" class="result-description">
+                <h3><i class="fas fa-comment-medical"></i> 结果分析与建议</h3>
+                <p>根据您的测试结果，您最明显的倾向是：<strong id="dominantTrait">边缘型人格倾向</strong></p>
+                
+                <div id="borderlineResult" class="result-box" style="background-color: #ffeaea;">
+                    <h4><i class="fas fa-fire"></i> 边缘型人格倾向分析</h4>
+                    <p>您的测试结果显示您可能有一定程度的边缘型人格倾向。这意味着您可能在情绪调节、人际关系稳定性或自我形象方面存在一些挑战。</p>
+                    <p><strong>建议：</strong> 考虑学习情绪调节技巧，如正念冥想；建立稳定的人际关系支持系统；如果情绪波动严重影响生活，建议咨询心理健康专业人士。</p>
+                </div>
+                
+                <div id="narcissisticResult" class="result-box" style="background-color: #e8f7f6;">
+                    <h4><i class="fas fa-crown"></i> 自恋型人格倾向分析</h4>
+                    <p>您的测试结果显示您可能有一定程度的自恋型人格倾向。这可能表现为对自我价值的高估、需要他人赞赏，或在理解他人感受方面存在困难。</p>
+                    <p><strong>建议：</strong> 尝试练习同理心，主动倾听他人感受；反思自己的行为对他人的影响；培养感恩的心态，关注他人的贡献和价值。</p>
+                </div>
+                
+                <div id="antisocialResult" class="result-box" style="background-color: #fff8e1;">
+                    <h4><i class="fas fa-user-times"></i> 反社会型人格倾向分析</h4>
+                    <p>您的测试结果显示您可能有一定程度的反社会型人格倾向。这可能表现为对规则和社会规范的忽视，或缺乏对行为后果的考虑。</p>
+                    <p><strong>建议：</strong> 反思个人行为对他人和社会的影响；学习换位思考，理解他人感受；考虑行为治疗或认知行为疗法，以改善社会适应能力。</p>
+                </div>
+                
+                <div id="avoidantResult" class="result-box" style="background-color: #e8f8f1;">
+                    <h4><i class="fas fa-user-shield"></i> 回避型人格倾向分析</h4>
+                    <p>您的测试结果显示您可能有一定程度的回避型人格倾向。这可能表现为社交场合中的过度焦虑、害怕被拒绝或批评，以及避免人际接触。</p>
+                    <p><strong>建议：</strong> 尝试逐步暴露于社交场合，从小目标开始；练习自我肯定，提高自尊；考虑参加社交技能训练或认知行为疗法。</p>
+                </div>
+                
+                <div id="obsessiveResult" class="result-box" style="background-color: #e1f5fe;">
+                    <h4><i class="fas fa-tasks"></i> 强迫型人格倾向分析</h4>
+                    <p>您的测试结果显示您可能有一定程度的强迫型人格倾向。这可能表现为对秩序、规则和完美的过度关注，以及灵活性的缺乏。</p>
+                    <p><strong>建议：</strong> 练习接受不完美和不确定性；学习灵活应对变化；尝试放松技巧，减少焦虑；如果完美主义严重影响生活，考虑寻求专业帮助。</p>
+                </div>
+                
+                <div style="margin-top: 30px; padding: 20px; background-color: #f8f9fa; border-radius: 10px;">
+                    <h4><i class="fas fa-hand-holding-heart"></i> 重要提醒</h4>
+                    <p>本测试结果仅供参考，不能作为临床诊断依据。人格障碍的诊断需要由专业心理健康专家通过全面评估进行。如果您认为自己或他人可能有人格障碍相关问题，请寻求合格心理健康服务提供者的帮助。</p>
+                </div>
+                
+                <div class="nav-buttons" style="justify-content: center; margin-top: 30px;">
+                    <button id="retakeTest" class="btn-accent"><i class="fas fa-redo"></i> 重新测试</button>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2026 人格障碍类型测试 | 本测试仅为自我评估工具，不能替代专业心理诊断 | 数据完全在本地处理，不会保存任何个人信息</p>
+        </footer>
+    </div>
+
+    <script>
+        // 测试问题
+        const questions = [
+            { text: "我经常感到情绪波动剧烈，可能在几小时内从兴高采烈变为极度沮丧", category: "borderline" },
+            { text: "我相信自己比大多数人更特别，应该得到特殊对待", category: "narcissistic" },
+            { text: "我很少为自己的行为感到后悔，即使这些行为伤害了他人", category: "antisocial" },
+            { text: "我避免参加社交活动，因为害怕被拒绝或批评", category: "avoidant" },
+            { text: "我对细节、规则和列表非常关注，有时会因此错过重点", category: "obsessive" },
+            { text: "我的人际关系常常紧张而不稳定，在理想化和贬低他人之间摇摆", category: "borderline" },
+            { text: "我需要他人持续的赞美和关注来维持自尊", category: "narcissistic" },
+            { text: "我可能会为了个人利益而欺骗或操纵他人", category: "antisocial" },
+            { text: "我因为害怕尴尬而避免与他人建立亲密关系", category: "avoidant" },
+            { text: "我难以将任务委托给他人，因为觉得他们无法达到我的标准", category: "obsessive" },
+            { text: "我有时会做出冲动行为，如过度消费、危险驾驶或滥用物质", category: "borderline" },
+            { text: "我常常嫉妒他人，或认为他人嫉妒我", category: "narcissistic" },
+            { text: "我对安全和他人的感受不太关心", category: "antisocial" },
+            { text: "我在社交场合中过于担心自己会说错话或做错事", category: "avoidant" },
+            { text: "我坚持按照特定方式做事，难以适应变化", category: "obsessive" },
+            { text: "我有时会感到空虚或无聊，需要不断的外部刺激", category: "borderline" },
+            { text: "我难以理解或关心他人的感受和需求", category: "narcissistic" },
+            { text: "我对遵守社会规范和法律法规不太在意", category: "antisocial" },
+            { text: "我认为自己在社交方面无能、无吸引力或不如他人", category: "avoidant" },
+            { text: "我过度关注工作和生产力，牺牲了休闲和人际关系", category: "obsessive" }
+        ];
+
+        // 人格障碍类型
+        const disorderTypes = [
+            { id: "borderline", name: "边缘型", color: "#ff6b6b", icon: "fa-fire" },
+            { id: "narcissistic", name: "自恋型", color: "#4ecdc4", icon: "fa-crown" },
+            { id: "antisocial", name: "反社会型", color: "#ffd166", icon: "fa-user-times" },
+            { id: "avoidant", name: "回避型", color: "#06d6a0", icon: "fa-user-shield" },
+            { id: "obsessive", name: "强迫型", color: "#118ab2", icon: "fa-tasks" }
+        ];
+
+        // 回答选项
+        const answerOptions = [
+            { text: "非常不符合", value: 0 },
+            { text: "不太符合", value: 1 },
+            { text: "一般", value: 2 },
+            { text: "比较符合", value: 3 },
+            { text: "非常符合", value: 4 }
+        ];
+
+        // 当前问题索引
+        let currentQuestionIndex = 0;
+        
+        // 存储用户回答
+        let userAnswers = new Array(questions.length).fill(null);
+        
+        // 人格障碍得分
+        let scores = {
+            borderline: 0,
+            narcissistic: 0,
+            antisocial: 0,
+            avoidant: 0,
+            obsessive: 0
+        };
+
+        // DOM元素
+        const questionContainer = document.getElementById('questionContainer');
+        const questionCounter = document.getElementById('questionCounter');
+        const progressBar = document.getElementById('progressBar');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const submitBtn = document.getElementById('submitBtn');
+        const resultsContainer = document.getElementById('resultsContainer');
+        const resultsList = document.getElementById('resultsList');
+        const retakeTestBtn = document.getElementById('retakeTest');
+        const dominantTraitElement = document.getElementById('dominantTrait');
+
+        // 初始化测试
+        function initTest() {
+            showQuestion();
+            updateProgressBar();
+            updateButtons();
+        }
+
+        // 显示当前问题
+        function showQuestion() {
+            const question = questions[currentQuestionIndex];
+            
+            // 创建问题HTML
+            let questionHTML = `
+                <div class="question">
+                    <h3 class="question-text">${currentQuestionIndex + 1}. ${question.text}</h3>
+                    <div class="options">
+            `;
+            
+            // 添加选项
+            answerOptions.forEach((option, index) => {
+                const isSelected = userAnswers[currentQuestionIndex] === index;
+                questionHTML += `
+                    <div class="option ${isSelected ? 'selected' : ''}" data-index="${index}">
+                        <input type="radio" name="answer" id="option${index}" value="${index}" ${isSelected ? 'checked' : ''}>
+                        <label for="option${index}">${option.text}</label>
+                    </div>
+                `;
+            });
+            
+            questionHTML += `</div></div>`;
+            
+            questionContainer.innerHTML = questionHTML;
+            
+            // 更新问题计数器
+            questionCounter.textContent = `问题 ${currentQuestionIndex + 1}/${questions.length}`;
+            
+            // 添加选项选择事件
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const selectedIndex = parseInt(this.getAttribute('data-index'));
+                    selectAnswer(selectedIndex);
+                });
+            });
+        }
+
+        // 选择答案
+        function selectAnswer(answerIndex) {
+            userAnswers[currentQuestionIndex] = answerIndex;
+            
+            // 更新选项样式
+            document.querySelectorAll('.option').forEach(option => {
+                const optionIndex = parseInt(option.getAttribute('data-index'));
+                if (optionIndex === answerIndex) {
+                    option.classList.add('selected');
+                    option.querySelector('input').checked = true;
+                } else {
+                    option.classList.remove('selected');
+                    option.querySelector('input').checked = false;
+                }
+            });
+            
+            // 更新按钮状态
+            updateButtons();
+        }
+
+        // 更新进度条
+        function updateProgressBar() {
+            const progress = ((currentQuestionIndex + 1) / questions.length) * 100;
+            progressBar.style.width = `${progress}%`;
+        }
+
+        // 更新按钮状态
+        function updateButtons() {
+            // 上一题按钮
+            prevBtn.disabled = currentQuestionIndex === 0;
+            
+            // 下一题按钮
+            const isAnswered = userAnswers[currentQuestionIndex] !== null;
+            nextBtn.disabled = !isAnswered;
+            
+            // 提交按钮
+            const allAnswered = userAnswers.every(answer => answer !== null);
+            submitBtn.style.display = allAnswered ? 'block' : 'none';
+        }
+
+        // 显示下一题
+        function nextQuestion() {
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                showQuestion();
+                updateProgressBar();
+                updateButtons();
+            }
+        }
+
+        // 显示上一题
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                showQuestion();
+                updateProgressBar();
+                updateButtons();
+            }
+        }
+
+        // 计算得分
+        function calculateScores() {
+            // 重置得分
+            Object.keys(scores).forEach(key => scores[key] = 0);
+            
+            // 计算每种类型的得分
+            userAnswers.forEach((answer, index) => {
+                if (answer !== null) {
+                    const questionCategory = questions[index].category;
+                    scores[questionCategory] += answerOptions[answer].value;
+                }
+            });
+            
+            // 转换为百分比（最大值是每个类型的问题数*4）
+            const maxPossibleScores = {
+                borderline: 4 * 4, // 4个问题，每个最高4分
+                narcissistic: 4 * 4,
+                antisocial: 4 * 4,
+                avoidant: 4 * 4,
+                obsessive: 4 * 4
+            };
+            
+            Object.keys(scores).forEach(key => {
+                scores[key] = Math.min(100, Math.round((scores[key] / maxPossibleScores[key]) * 100));
+            });
+            
+            return scores;
+        }
+
+        // 显示结果
+        function showResults() {
+            const scores = calculateScores();
+            
+            // 隐藏测试部分，显示结果部分
+            document.querySelector('.test-section').style.display = 'none';
+            resultsContainer.style.display = 'block';
+            
+            // 找到最高分的类型
+            let maxScore = 0;
+            let dominantTrait = "";
+            
+            // 清空结果列表
+            resultsList.innerHTML = '';
+            
+            // 为每种类型创建结果项
+            disorderTypes.forEach(type => {
+                const score = scores[type.id];
+                
+                // 更新最高分
+                if (score > maxScore) {
+                    maxScore = score;
+                    dominantTrait = type.name;
+                }
+                
+                // 创建结果项HTML
+                const resultItem = document.createElement('div');
+                resultItem.className = 'result-item';
+                resultItem.innerHTML = `
+                    <div>
+                        <h3><i class="fas ${type.icon}"></i> ${type.name}</h3>
+                        <div>得分: ${score}%</div>
+                    </div>
+                    <div class="result-meter">
+                        <div class="result-fill" data-score="${score}" style="background-color: ${type.color}; width: 0%"></div>
+                    </div>
+                `;
+                
+                resultsList.appendChild(resultItem);
+            });
+            
+            // 更新主导特质
+            dominantTraitElement.textContent = `${dominantTrait}人格倾向`;
+            
+            // 显示对应的结果分析
+            document.querySelectorAll('.result-box').forEach(box => box.style.display = 'none');
+            document.getElementById(`${dominantTrait.toLowerCase().replace("型", "")}Result`).style.display = 'block';
+            
+            // 动画显示分数条
+            setTimeout(() => {
+                document.querySelectorAll('.result-fill').forEach(fill => {
+                    const score = fill.getAttribute('data-score');
+                    fill.style.width = `${score}%`;
+                });
+            }, 300);
+        }
+
+        // 重新开始测试
+        function restartTest() {
+            // 重置数据
+            currentQuestionIndex = 0;
+            userAnswers = new Array(questions.length).fill(null);
+            scores = {
+                borderline: 0,
+                narcissistic: 0,
+                antisocial: 0,
+                avoidant: 0,
+                obsessive: 0
+            };
+            
+            // 显示测试部分，隐藏结果
+            document.querySelector('.test-section').style.display = 'flex';
+            resultsContainer.style.display = 'none';
+            
+            // 重新初始化测试
+            initTest();
+        }
+
+        // 事件监听
+        prevBtn.addEventListener('click', prevQuestion);
+        nextBtn.addEventListener('click', nextQuestion);
+        submitBtn.addEventListener('click', showResults);
+        retakeTestBtn.addEventListener('click', restartTest);
+
+        // 初始化测试
+        document.addEventListener('DOMContentLoaded', initTest);
+    </script>
+</body>
+</html>
